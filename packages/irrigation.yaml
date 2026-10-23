@@ -758,7 +758,7 @@ irrigation:
           title: Hose Valve On
           message: >-
             {%- from 'duration.jinja' import seconds_to_duration_string -%}
-            {{- friendly_name }} irrigation started. It will run for {{- seconds_to_duration_string(duration_seconds) -}}.
+            {{- friendly_name }} irrigation started. It will run for {{ seconds_to_duration_string(duration_seconds) -}}.
           data:
             ttl: 0
             priority: high
