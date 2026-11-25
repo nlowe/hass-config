@@ -1,5 +1,5 @@
 platform: group
 name: "nlowe"
 services:
-- action: mobile_app_pixel_9_pro_xl
+- action: mobile_app_pixel_11_pro_xl
 - action: galaxy_watch_ultra2_wmlx
