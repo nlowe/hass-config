@@ -1,0 +1,96 @@
+# See https://github.com/vasqued2/ha-teamtracker/wiki/Standings-REST-Sensor
+
+# Types:
+# 0: Overall
+# 1: Wild Card
+# 2: Expanded
+# 3: Vs. Division
+
+# Levels:
+# 1: Overall
+# 2: Division
+# 3: League
+
+# {
+#   "children": [
+#     { "...": "..." },
+#     {
+#       "abbreviation": "ALC",
+#       "name": "American League Central",
+#       "standings": [
+#         { "...": "..." },
+#         {
+#             "stats": [
+#                 { "...": "..." },
+#                 {
+#                   "description": "Games Played",
+#                   "displayName": "Games Played",
+#                   "displayValue": "162",
+#                   "value": 162.0
+#                 },
+#                 { "...": "..." }
+#             ],
+#             "team": {
+#                 "abbreviation": "CLE",
+#                 "displayName": "Chicago White Sox"
+#             }
+#         },
+#         { "...": "..." }
+#       ]
+#     },
+#     { "...": "..." }
+#   ],
+#   "...": "...",
+#   "name": "Major League Baseball",
+#   "season": {
+#     "displayName": "2027",
+#     "year": 2027
+#   },
+#   "shortName": "MLB"
+# }
+
+mlb_league_standings:
+  rest:
+  - resource: https://site.web.api.espn.com/apis/v2/sports/baseball/mlb/standings?type=0&level=3
+    sensor:
+    - name: 'MLB: AL East: Standings'
+      value_template: "{{ now() }}"
+      json_attributes_path: '$.children[?(@.abbreviation == "AL")].children[?(@.abbreviation == "ALE")].standings'
+      json_attributes:
+      - entries
+      - season
+    - name: 'MLB: AL Central: Standings'
+      value_template: "{{ now() }}"
+      json_attributes_path: '$.children[?(@.abbreviation == "AL")].children[?(@.abbreviation == "ALC")].standings'
+      json_attributes:
+      - entries
+      - season
+    - name: 'MLB: AL West: Standings'
+      value_template: "{{ now() }}"
+      json_attributes_path: '$.children[?(@.abbreviation == "AL")].children[?(@.abbreviation == "ALW")].standings'
+      json_attributes:
+      - entries
+      - season
+    - name: 'MLB: NL East: Standings'
+      value_template: "{{ now() }}"
+      json_attributes_path: '$.children[?(@.abbreviation == "NL")].children[?(@.abbreviation == "NLE")].standings'
+      json_attributes:
+      - entries
+      - season
+    - name: 'MLB: NL Central: Standings'
+      value_template: "{{ now() }}"
+      json_attributes_path: '$.children[?(@.abbreviation == "NL")].children[?(@.abbreviation == "NLC")].standings'
+      json_attributes:
+      - entries
+      - season
+    - name: 'MLB: NL West: Standings'
+      value_template: "{{ now() }}"
+      json_attributes_path: '$.children[?(@.abbreviation == "NL")].children[?(@.abbreviation == "NLW")].standings'
+      json_attributes:
+      - entries
+      - season
+
+  recorder:
+    exclude:
+      entity_globs:
+      - 'sensor.mlb*standings*'
