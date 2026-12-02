@@ -1,0 +1,12 @@
+db_url: !env_var RECORDER_CONNECTION_STRING
+
+exclude:
+  domains:
+    - media_player
+    - uptime
+    - time_date
+    - worldclock
+  entity_globs:
+    - '*_sensy_e1_target_*'
+  event_types:
+    - yahoofinance_data_updated

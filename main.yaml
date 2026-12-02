@@ -15,6 +15,8 @@ cover: !include_dir_merge_list covers/
 
 notify: !include_dir_list notify/
 
+recorder: !include recorder.yaml
+
 scene: !include ../scenes.yaml
 scene code: !include_dir_list scenes/
 
