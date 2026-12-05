@@ -1,6 +1,13 @@
+- platform: switch
+  entity_id: switch.white_christmas_tree_lights
+  name: "White Christmas Tree Lights"
+- platform: switch
+  entity_id: switch.colored_christmas_tree_lights
+  name: "Colored Christmas Tree Lights"
+
 - platform: group
   name: "Christmas Tree Lights"
   unique_id: christmas_tree_lights
   entities:
-  - light.christmas_tree_lights_top_outlet
-  - light.christmas_tree_lights_bottom_outlet
+  - light.white_christmas_tree_lights
+  - light.colored_christmas_tree_lights
