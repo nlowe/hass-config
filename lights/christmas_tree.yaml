@@ -4,6 +4,9 @@
 - platform: switch
   entity_id: switch.colored_christmas_tree_lights
   name: "Colored Christmas Tree Lights"
+- platform: switch
+  entity_id: switch.living_room_bannister_christmas_lights
+  name: "Living Room Bannister Christmas Lights"
 
 - platform: group
   name: "Christmas Tree Lights"
