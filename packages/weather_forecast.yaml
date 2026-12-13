@@ -1,0 +1,121 @@
+weather_forecast:
+  rest:
+  - resource: !secret nws_forecast_url
+    scan_interval: 900 # 15m
+    headers:
+      Accept: application/geo+json
+      User-Agent: !secret nws_user_agent
+    sensor:
+    - name: NWS Forecast 0h
+      value_template: '{{ value_json.properties.periods[0].shortForecast }}'
+      json_attributes_path: '$.properties.periods[0]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 12h
+      value_template: '{{ value_json.properties.periods[1].shortForecast }}'
+      json_attributes_path: '$.properties.periods[1]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 24h
+      value_template: '{{ value_json.properties.periods[2].shortForecast }}'
+      json_attributes_path: '$.properties.periods[2]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 36h
+      value_template: '{{ value_json.properties.periods[3].shortForecast }}'
+      json_attributes_path: '$.properties.periods[3]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 48h
+      value_template: '{{ value_json.properties.periods[4].shortForecast }}'
+      json_attributes_path: '$.properties.periods[4]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 60h
+      value_template: '{{ value_json.properties.periods[5].shortForecast }}'
+      json_attributes_path: '$.properties.periods[5]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 72h
+      value_template: '{{ value_json.properties.periods[6].shortForecast }}'
+      json_attributes_path: '$.properties.periods[6]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 84h
+      value_template: '{{ value_json.properties.periods[7].shortForecast }}'
+      json_attributes_path: '$.properties.periods[7]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 96h
+      value_template: '{{ value_json.properties.periods[8].shortForecast }}'
+      json_attributes_path: '$.properties.periods[8]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 108h
+      value_template: '{{ value_json.properties.periods[9].shortForecast }}'
+      json_attributes_path: '$.properties.periods[9]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 120h
+      value_template: '{{ value_json.properties.periods[10].shortForecast }}'
+      json_attributes_path: '$.properties.periods[10]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 132h
+      value_template: '{{ value_json.properties.periods[11].shortForecast }}'
+      json_attributes_path: '$.properties.periods[11]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 144h
+      value_template: '{{ value_json.properties.periods[12].shortForecast }}'
+      json_attributes_path: '$.properties.periods[12]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+    - name: NWS Forecast 156h
+      value_template: '{{ value_json.properties.periods[13].shortForecast }}'
+      json_attributes_path: '$.properties.periods[13]'
+      json_attributes:
+      - name
+      - detailedForecast
+      - startTime
+      - endTime
+

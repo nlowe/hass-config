@@ -5,7 +5,7 @@ if [[ ! -d /config/hass-config-lint ]]; then
     exit 1
 fi
 
-export RECORDER_CONNECTION_STRING=fake
+export RECORDER_CONNECTION_STRING=postgresql://fake@fake/fake
 
 cat <<'EOF' >/config/configuration.yaml
 !include hass-config-lint/main.yaml

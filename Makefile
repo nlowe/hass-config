@@ -1,4 +1,4 @@
-HASS_VERSION := 2026.11.3
+HASS_VERSION := 2026.12.2
 
 .PHONY: all
 all: lint editorconfig-checker
