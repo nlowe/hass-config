@@ -1,0 +1,87 @@
+averages:
+  sensor:
+  - platform: min_max
+    type: mean
+    name: Average Lawn Soil Temperature
+    unique_id: average_lawn_soil_temperature
+    entity_ids:
+      - sensor.ecowitt_temperature_9aca
+      - sensor.ecowitt_temperature_9b5a
+      - sensor.ecowitt_temperature_9d06
+      - sensor.ecowitt_temperature_9943
+
+  - platform: min_max
+    type: mean
+    name: Average Lawn Soil Moisture
+    unique_id: average_lawn_soil_moisture
+    entity_ids:
+      - sensor.ecowitt_soil_moisture_9aca
+      - sensor.ecowitt_soil_moisture_9b5a
+      - sensor.ecowitt_soil_moisture_9d06
+      - sensor.ecowitt_soil_moisture_9943
+
+  - platform: min_max
+    type: mean
+    name: Average Master Bedroom Temperature
+    unique_id: average_master_bedroom_temperature
+    entity_ids:
+    - sensor.master_bedroom_ecobee_sensor_temperature
+    - sensor.master_bedroom_ir_controller_temperature
+    - sensor.master_bedroom_zigbee_temperature_sensor_temperature
+
+  - platform: min_max
+    type: mean
+    name: Average Master Bedroom Humidity
+    unique_id: average_master_bedroom_humidity
+    entity_ids:
+    - sensor.master_bedroom_ir_controller_humidity
+    - sensor.master_bedroom_zigbee_temperature_sensor_humidity
+
+  - platform: min_max
+    type: mean
+    name: Average Living Room Temperature
+    unique_id: average_living_room_temperature
+    entity_ids:
+    - sensor.ecowitt_temperature_indoor
+    - sensor.living_room_ir_controller_temperature
+    - sensor.living_room_zigbee_temperature_sensor_temperature
+    - sensor.thermostat_current_temperature
+
+  - platform: min_max
+    type: mean
+    name: Average Living Room Humidity
+    unique_id: average_living_room_humidity
+    entity_ids:
+    - sensor.ecowitt_humidity_humidityin
+    - sensor.living_room_ir_controller_humidity
+    - sensor.living_room_zigbee_temperature_sensor_humidity
+    - sensor.thermostat_current_humidity
+
+  - platform: min_max
+    type: mean
+    name: Average Indoor Temperature
+    unique_id: average_indoor_temperature
+    entity_ids:
+    - sensor.ecowitt_temperature_indoor
+    - sensor.finished_basement_zigbee_temperature_sensor_temperature
+    - sensor.living_room_ir_controller_temperature
+    - sensor.living_room_zigbee_temperature_sensor_temperature
+    - sensor.master_bathroom_zigbee_temperature_sensor_temperature
+    - sensor.master_bedroom_ecobee_sensor_temperature
+    - sensor.master_bedroom_ir_controller_temperature
+    - sensor.master_bedroom_zigbee_temperature_sensor_temperature
+    - sensor.thermostat_current_temperature
+
+  - platform: min_max
+    type: mean
+    name: Average Indoor Humidity
+    unique_id: average_indoor_humidity
+    entity_ids:
+    - sensor.ecowitt_humidity_humidityin
+    - sensor.finished_basement_zigbee_temperature_sensor_humidity
+    - sensor.living_room_ir_controller_humidity
+    - sensor.living_room_zigbee_temperature_sensor_humidity
+    - sensor.master_bathroom_zigbee_temperature_sensor_humidity
+    - sensor.master_bedroom_ir_controller_humidity
+    - sensor.master_bedroom_zigbee_temperature_sensor_humidity
+    - sensor.thermostat_current_humidity
